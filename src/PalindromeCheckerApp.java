@@ -1,36 +1,39 @@
-import java.util.Scanner;
-import java.util.Stack;
+import java.util.*;
 
 public class PalindromeCheckerApp {
-
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
 
-        System.out.println("Palindrome Checker App");
+        Scanner sc = new Scanner(System.in);
         System.out.print("Enter a string: ");
         String input = sc.nextLine();
 
         // Convert to lowercase and remove spaces
-        String str = input.replaceAll("\\s+", "").toLowerCase();
+        input = input.toLowerCase().replaceAll("\\s+", "");
 
+        Queue<Character> queue = new LinkedList<>();
         Stack<Character> stack = new Stack<>();
 
-        // Push characters into stack
-        for (int i = 0; i < str.length(); i++) {
-            stack.push(str.charAt(i));
+        // Enqueue and Push
+        for (char ch : input.toCharArray()) {
+            queue.add(ch);
+            stack.push(ch);
         }
 
-        // Pop and build reversed string
-        String reversed = "";
-        while (!stack.isEmpty()) {
-            reversed += stack.pop();
+        boolean isPalindrome = true;
+
+        // Compare dequeue and pop
+        while (!queue.isEmpty()) {
+            if (!queue.remove().equals(stack.pop())) {
+                isPalindrome = false;
+                break;
+            }
         }
 
-        // Check palindrome
-        if (str.equals(reversed)) {
-            System.out.println("Result: It is a Palindrome");
+        // Result
+        if (isPalindrome) {
+            System.out.println("Palindrome");
         } else {
-            System.out.println("Result: It is NOT a Palindrome");
+            System.out.println("Not a Palindrome");
         }
 
         sc.close();
